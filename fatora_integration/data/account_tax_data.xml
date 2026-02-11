@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Jordan VAT 16% (Sales) -->
+        <record id="account_tax_jordan_vat_16_sale" model="account.tax">
+            <field name="name">Jordan VAT 16% (Sales)</field>
+            <field name="description">JO VAT 16%</field>
+            <field name="amount">16.0</field>
+            <field name="amount_type">percent</field>
+            <field name="type_tax_use">sale</field>
+            <field name="price_include">False</field>
+            <field name="include_base_amount">False</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="country_id" ref="base.jo"/>
+        </record>
+        
+        <!-- Jordan VAT 16% (Purchases) -->
+        <record id="account_tax_jordan_vat_16_purchase" model="account.tax">
+            <field name="name">Jordan VAT 16% (Purchases)</field>
+            <field name="description">JO VAT 16%</field>
+            <field name="amount">16.0</field>
+            <field name="amount_type">percent</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="price_include">False</field>
+            <field name="include_base_amount">False</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="country_id" ref="base.jo"/>
+        </record>
+        
+        <!-- Jordan VAT 10% (Sales) - Special Rate -->
+        <record id="account_tax_jordan_vat_10_sale" model="account.tax">
+            <field name="name">Jordan VAT 10% (Sales)</field>
+            <field name="description">JO VAT 10%</field>
+            <field name="amount">10.0</field>
+            <field name="amount_type">percent</field>
+            <field name="type_tax_use">sale</field>
+            <field name="price_include">False</field>
+            <field name="include_base_amount">False</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="country_id" ref="base.jo"/>
+        </record>
+        
+        <!-- Jordan VAT 10% (Purchases) - Special Rate -->
+        <record id="account_tax_jordan_vat_10_purchase" model="account.tax">
+            <field name="name">Jordan VAT 10% (Purchases)</field>
+            <field name="description">JO VAT 10%</field>
+            <field name="amount">10.0</field>
+            <field name="amount_type">percent</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="price_include">False</field>
+            <field name="include_base_amount">False</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="country_id" ref="base.jo"/>
+        </record>
+        
+        <!-- Jordan VAT 4% (Sales) - Reduced Rate -->
+        <record id="account_tax_jordan_vat_4_sale" model="account.tax">
+            <field name="name">Jordan VAT 4% (Sales)</field>
+            <field name="description">JO VAT 4%</field>
+            <field name="amount">4.0</field>
+            <field name="amount_type">percent</field>
+            <field name="type_tax_use">sale</field>
+            <field name="price_include">False</field>
+            <field name="include_base_amount">False</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="country_id" ref="base.jo"/>
+        </record>
+        
+        <!-- Jordan VAT 4% (Purchases) - Reduced Rate -->
+        <record id="account_tax_jordan_vat_4_purchase" model="account.tax">
+            <field name="name">Jordan VAT 4% (Purchases)</field>
+            <field name="description">JO VAT 4%</field>
+            <field name="amount">4.0</field>
+            <field name="amount_type">percent</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="price_include">False</field>
+            <field name="include_base_amount">False</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="country_id" ref="base.jo"/>
+        </record>
+        
+        <!-- Jordan Zero-Rated VAT 0% (Sales) -->
+        <record id="account_tax_jordan_zero_rated_sale" model="account.tax">
+            <field name="name">Jordan Zero-Rated 0% (Sales)</field>
+            <field name="description">JO Zero-Rated</field>
+            <field name="amount">0.0</field>
+            <field name="amount_type">percent</field>
+            <field name="type_tax_use">sale</field>
+            <field name="price_include">False</field>
+            <field name="include_base_amount">False</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="country_id" ref="base.jo"/>
+        </record>
+        
+        <!-- Jordan Zero-Rated VAT 0% (Purchases) -->
+        <record id="account_tax_jordan_zero_rated_purchase" model="account.tax">
+            <field name="name">Jordan Zero-Rated 0% (Purchases)</field>
+            <field name="description">JO Zero-Rated</field>
+            <field name="amount">0.0</field>
+            <field name="amount_type">percent</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="price_include">False</field>
+            <field name="include_base_amount">False</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="country_id" ref="base.jo"/>
+        </record>
+        
+        <!-- Jordan Tax Exempt (Sales) -->
+        <record id="account_tax_jordan_exempt_sale" model="account.tax">
+            <field name="name">Jordan Tax Exempt (Sales)</field>
+            <field name="description">JO Exempt</field>
+            <field name="amount">0.0</field>
+            <field name="amount_type">percent</field>
+            <field name="type_tax_use">sale</field>
+            <field name="price_include">False</field>
+            <field name="include_base_amount">False</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="country_id" ref="base.jo"/>
+        </record>
+        
+        <!-- Jordan Tax Exempt (Purchases) -->
+        <record id="account_tax_jordan_exempt_purchase" model="account.tax">
+            <field name="name">Jordan Tax Exempt (Purchases)</field>
+            <field name="description">JO Exempt</field>
+            <field name="amount">0.0</field>
+            <field name="amount_type">percent</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="price_include">False</field>
+            <field name="include_base_amount">False</field>
+            <field name="active">True</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="country_id" ref="base.jo"/>
+        </record>
+        
+    </data>
+</odoo>

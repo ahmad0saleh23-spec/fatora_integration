@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Validated Invoices Report View -->
+        <!-- Validates Requirements: 11.4 -->
+        
+        <!-- Tree View for Validated Invoices Report -->
+        <record id="view_jofotara_validated_invoices_tree" model="ir.ui.view">
+            <field name="name">jofotara.validated.invoices.tree</field>
+            <field name="model">account.move</field>
+            <field name="arch" type="xml">
+                <list string="ISTD Validated Invoices" 
+                      create="false" 
+                      edit="false" 
+                      delete="false"
+                      export_xlsx="1"
+                      decoration-success="jofotara_status == 'validated'">
+                    
+                    <!-- Invoice Information -->
+                    <field name="name" string="Invoice Number"/>
+                    <field name="invoice_date" string="Invoice Date"/>
+                    <field name="partner_id" string="Customer"/>
+                    
+                    <!-- JoFotara Information -->
+                    <field name="jofotara_istd_reference" string="ISTD Reference"/>
+                    <field name="jofotara_submission_date" string="Submitted On"/>
+                    <field name="jofotara_validation_date" string="Validated On"/>
+                    <field name="jofotara_status" string="Status" invisible="1"/>
+                    
+                    <!-- Financial Information -->
+                    <field name="amount_untaxed" string="Subtotal" sum="Total Subtotal"/>
+                    <field name="amount_tax" string="Tax" sum="Total Tax"/>
+                    <field name="amount_total" string="Total" sum="Grand Total"/>
+                    <field name="currency_id" invisible="1"/>
+                    
+                    <!-- Additional Information -->
+                    <field name="invoice_user_id" string="Salesperson" optional="hide"/>
+                    <field name="company_id" string="Company" optional="hide" groups="base.group_multi_company"/>
+                    
+                </list>
+            </field>
+        </record>
+        
+        <!-- Search View for Validated Invoices Report -->
+        <record id="view_jofotara_validated_invoices_search" model="ir.ui.view">
+            <field name="name">jofotara.validated.invoices.search</field>
+            <field name="model">account.move</field>
+            <field name="arch" type="xml">
+                <search string="Search Validated Invoices">
+                    
+                    <!-- Search Fields -->
+                    <field name="name" string="Invoice Number" filter_domain="[('name', 'ilike', self)]"/>
+                    <field name="partner_id" string="Customer" filter_domain="[('partner_id', 'ilike', self)]"/>
+                    <field name="jofotara_istd_reference" string="ISTD Reference" filter_domain="[('jofotara_istd_reference', 'ilike', self)]"/>
+                    
+                    <!-- Date Range Filters -->
+                    <separator/>
+                    <filter string="Invoice Date" name="filter_invoice_date" date="invoice_date"/>
+                    <filter string="Submission Date" name="filter_submission_date" date="jofotara_submission_date"/>
+                    <filter string="Validation Date" name="filter_validation_date" date="jofotara_validation_date"/>
+                    
+                    <!-- Quick Date Filters -->
+                    <separator/>
+                    <filter string="Validated Today" name="validated_today" 
+                            domain="[('jofotara_validation_date', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0))),
+                                     ('jofotara_validation_date', '&lt;=', datetime.datetime.combine(context_today(), datetime.time(23,59,59)))]"/>
+                    <filter string="Validated This Week" name="validated_this_week" 
+                            domain="[('jofotara_validation_date', '&gt;=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d')),
+                                     ('jofotara_validation_date', '&lt;=', (context_today() + datetime.timedelta(days=6-context_today().weekday())).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Validated This Month" name="validated_this_month" 
+                            domain="[('jofotara_validation_date', '&gt;=', datetime.datetime.now().strftime('%Y-%m-01'))]"/>
+                    <filter string="Validated This Year" name="validated_this_year" 
+                            domain="[('jofotara_validation_date', '&gt;=', datetime.datetime.now().strftime('%Y-01-01'))]"/>
+                    
+                    <!-- Customer Filters -->
+                    <separator/>
+                    <filter string="Customer" name="group_by_customer" context="{'group_by': 'partner_id'}"/>
+                    
+                    <!-- Date Grouping -->
+                    <separator/>
+                    <filter string="Invoice Date" name="group_by_invoice_date" context="{'group_by': 'invoice_date'}"/>
+                    <filter string="Validation Date" name="group_by_validation_date" context="{'group_by': 'jofotara_validation_date'}"/>
+                    
+                    <!-- Company Filter (Multi-company) -->
+                    <separator groups="base.group_multi_company"/>
+                    <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                    
+                </search>
+            </field>
+        </record>
+        
+        <!-- Pivot View for Validated Invoices Report (Analytics) -->
+        <record id="view_jofotara_validated_invoices_pivot" model="ir.ui.view">
+            <field name="name">jofotara.validated.invoices.pivot</field>
+            <field name="model">account.move</field>
+            <field name="arch" type="xml">
+                <pivot string="Validated Invoices Analysis" sample="1">
+                    <field name="partner_id" type="row"/>
+                    <field name="jofotara_validation_date" interval="month" type="col"/>
+                    <field name="amount_total" type="measure"/>
+                    <field name="amount_tax" type="measure"/>
+                    <field name="amount_untaxed" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+        
+        <!-- Graph View for Validated Invoices Report (Analytics) -->
+        <record id="view_jofotara_validated_invoices_graph" model="ir.ui.view">
+            <field name="name">jofotara.validated.invoices.graph</field>
+            <field name="model">account.move</field>
+            <field name="arch" type="xml">
+                <graph string="Validated Invoices Chart" sample="1" type="bar">
+                    <field name="jofotara_validation_date" interval="month"/>
+                    <field name="amount_total" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Action for Validated Invoices Report -->
+        <record id="action_jofotara_validated_invoices_report" model="ir.actions.act_window">
+            <field name="name">Validated Invoices Report</field>
+            <field name="res_model">account.move</field>
+            <field name="view_mode">tree,pivot,graph,form</field>
+            <field name="view_id" ref="view_jofotara_validated_invoices_tree"/>
+            <field name="search_view_id" ref="view_jofotara_validated_invoices_search"/>
+            <field name="domain">[('jofotara_status', '=', 'validated'), ('move_type', 'in', ['out_invoice', 'out_refund'])]</field>
+            <field name="context">{
+                'search_default_validated_this_month': 1,
+                'create': False,
+                'edit': False,
+                'delete': False,
+            }</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No validated invoices found
+                </p>
+                <p>
+                    This report shows all invoices that have been successfully validated by ISTD (Income and Sales Tax Department).
+                    <br/>
+                    Use the filters above to narrow down the results by date range, customer, or other criteria.
+                    <br/>
+                    You can export the data to Excel using the export button.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Menu Item for Validated Invoices Report -->
+        <menuitem id="menu_jofotara_validated_invoices_report"
+                  name="Validated Invoices Report"
+                  parent="menu_jofotara_root"
+                  action="action_jofotara_validated_invoices_report"
+                  sequence="20"/>
+        
+    </data>
+</odoo>

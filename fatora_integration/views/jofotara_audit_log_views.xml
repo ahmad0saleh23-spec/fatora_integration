@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Audit Log Tree View -->
+        <record id="view_jofotara_audit_log_tree" model="ir.ui.view">
+            <field name="name">jofotara.audit.log.tree</field>
+            <field name="model">jofotara.audit.log</field>
+            <field name="arch" type="xml">
+                <list string="JoFatora Audit Logs" create="false" edit="false" delete="false">
+                    <field name="timestamp"/>
+                    <field name="invoice_number"/>
+                    <field name="operation_display"/>
+                    <field name="success" widget="boolean_toggle"/>
+                    <field name="response_status"/>
+                    <field name="retry_count"/>
+                    <field name="error_message" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Audit Log Form View -->
+        <record id="view_jofotara_audit_log_form" model="ir.ui.view">
+            <field name="name">jofotara.audit.log.form</field>
+            <field name="model">jofotara.audit.log</field>
+            <field name="arch" type="xml">
+                <form string="JoFatora Audit Log" create="false" edit="false" delete="false">
+                    <sheet>
+                        <group>
+                            <group name="basic_info">
+                                <field name="timestamp"/>
+                                <field name="invoice_id"/>
+                                <field name="invoice_number"/>
+                                <field name="operation"/>
+                                <field name="operation_display"/>
+                            </group>
+                            <group name="status_info">
+                                <field name="success"/>
+                                <field name="response_status"/>
+                                <field name="retry_count"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Request" name="request">
+                                <group>
+                                    <field name="request_payload" widget="text" nolabel="1"/>
+                                </group>
+                            </page>
+                            <page string="Response" name="response">
+                                <group>
+                                    <field name="response_body" widget="text" nolabel="1"/>
+                                </group>
+                            </page>
+                            <page string="Error Details" name="error" invisible="not error_message">
+                                <group>
+                                    <field name="error_message" widget="text" nolabel="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Audit Log Search View -->
+        <record id="view_jofotara_audit_log_search" model="ir.ui.view">
+            <field name="name">jofotara.audit.log.search</field>
+            <field name="model">jofotara.audit.log</field>
+            <field name="arch" type="xml">
+                <search string="Search Audit Logs">
+                    <field name="invoice_id"/>
+                    <field name="invoice_number"/>
+                    <field name="operation"/>
+                    <filter string="Successful" name="filter_success" domain="[('success', '=', True)]"/>
+                    <filter string="Failed" name="filter_failed" domain="[('success', '=', False)]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Audit Log Action -->
+        <record id="action_jofotara_audit_log" model="ir.actions.act_window">
+            <field name="name">Audit Logs</field>
+            <field name="res_model">jofotara.audit.log</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_jofotara_audit_log_search"/>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No audit logs found
+                </p>
+                <p>
+                    Audit logs are automatically created when invoices are submitted to JoFatora.
+                    All API communications are logged here for compliance and troubleshooting.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

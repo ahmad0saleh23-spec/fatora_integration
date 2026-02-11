@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Extend Invoice Form View to Add JoFatora Fields and Retry Button -->
+        <record id="view_move_form_jofotara" model="ir.ui.view">
+            <field name="name">account.move.form.jofotara</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                
+                <!-- Add JoFotara Status in Header -->
+                <xpath expr="//header" position="inside">
+                    <field name="jofotara_status" widget="statusbar" 
+                           statusbar_visible="not_submitted,submitting,submitted,validated"
+                           invisible="move_type not in ['out_invoice', 'out_refund']"/>
+                    
+                    <!-- Retry Submission Button - Visible only when status is 'failed' -->
+                    <button name="retry_jofotara_submission" 
+                            string="Retry Submission" 
+                            type="object" 
+                            class="oe_highlight"
+                            invisible="not jofotara_can_retry or move_type not in ['out_invoice', 'out_refund']"
+                            help="Retry submitting this invoice to JoFotara"/>
+                </xpath>
+                
+                <!-- Add JoFotara Information Tab -->
+                <xpath expr="//notebook" position="inside">
+                    <page string="JoFotara E-Invoicing" 
+                          invisible="move_type not in ['out_invoice', 'out_refund']">
+                        <group>
+                            <group string="Submission Details">
+                                <field name="jofotara_status"/>
+                                <field name="jofotara_submission_date"/>
+                                <field name="jofotara_validation_date"/>
+                                <field name="jofotara_istd_reference"/>
+                                <field name="jofotara_can_retry" invisible="1"/>
+                            </group>
+                            <group string="QR Code">
+                                <field name="jofotara_qr_code" widget="image" 
+                                       invisible="not jofotara_qr_code"/>
+                                <field name="jofotara_qr_text" 
+                                       invisible="not jofotara_qr_text"/>
+                            </group>
+                        </group>
+                        <group string="Error Details" 
+                               invisible="not jofotara_error_message">
+                            <field name="jofotara_error_message" nolabel="1" 
+                                   widget="text" 
+                                   class="text-danger"/>
+                        </group>
+                    </page>
+                </xpath>
+                
+            </field>
+        </record>
+        
+        <!-- Extend Invoice List View to Add JoFotara Status Column -->
+        <record id="view_invoice_tree_jofotara" model="ir.ui.view">
+            <field name="name">account.move.tree.jofotara</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_invoice_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list" position="attributes">
+                    <attribute name="decoration-success">jofotara_status == 'validated'</attribute>
+                    <attribute name="decoration-danger">jofotara_status == 'failed'</attribute>
+                    <attribute name="decoration-warning">jofotara_status == 'submitting'</attribute>
+                </xpath>
+                <xpath expr="//list" position="inside">
+                    <field name="jofotara_status" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Add Search View Filter for JoFotara Status -->
+        <record id="view_account_invoice_filter_jofotara" model="ir.ui.view">
+            <field name="name">account.move.select.jofotara</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='draft']" position="after">
+                    <separator/>
+                    <filter string="Not Submitted to JoFotara" name="jofotara_not_submitted" 
+                            domain="[('jofotara_status', '=', 'not_submitted')]"/>
+                    <filter string="Submitted to JoFotara" name="jofotara_submitted" 
+                            domain="[('jofotara_status', '=', 'submitted')]"/>
+                    <filter string="Validated by ISTD" name="jofotara_validated" 
+                            domain="[('jofotara_status', '=', 'validated')]"/>
+                    <filter string="Submission Failed" name="jofotara_failed" 
+                            domain="[('jofotara_status', '=', 'failed')]"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Server Action for Batch Submission to JoFotara -->
+        <record id="action_invoice_batch_submit_jofotara" model="ir.actions.server">
+            <field name="name">Submit to JoFotara</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="binding_model_id" ref="account.model_account_move"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+# Validate batch size limit (max 100 invoices)
+if len(records) > 100:
+    action = {
+        'type': 'ir.actions.client',
+        'tag': 'display_notification',
+        'params': {
+            'title': 'Batch Size Limit Exceeded',
+            'message': 'You can only submit up to 100 invoices at once. You selected %d invoices. Please reduce your selection.' % len(records),
+            'type': 'danger',
+            'sticky': True,
+        }
+    }
+else:
+    # Launch batch submission wizard
+    action = {
+        'type': 'ir.actions.act_window',
+        'name': 'Submit to JoFotara',
+        'res_model': 'jofotara.batch.submit',
+        'view_mode': 'form',
+        'target': 'new',
+        'context': {
+            'default_invoice_ids': [(6, 0, records.ids)],
+            'default_total_count': len(records),
+        }
+    }
+            </field>
+        </record>
+        
+    </data>
+</odoo>

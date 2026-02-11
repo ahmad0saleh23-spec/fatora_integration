@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- JoFatora Menu Items -->
+        <menuitem id="menu_jofotara_root"
+                  name="JoFatora"
+                  parent="account.menu_finance_configuration"
+                  sequence="100"/>
+
+        <menuitem id="menu_jofotara_audit_logs"
+                  name="Audit Logs"
+                  parent="menu_jofotara_root"
+                  action="action_jofotara_audit_log"
+                  sequence="10"/>
+        
+        <!-- Note: Validated Invoices Report menu is defined in report/jofotara_validated_invoices_report.xml -->
+
+    </data>
+</odoo>

@@ -1,0 +1,11 @@
+# Python dependencies for JoFotara E-Invoicing Integration
+
+# HTTP client for API communication
+requests>=2.28.0
+
+# QR code generation and processing
+qrcode>=7.4.0
+Pillow>=9.0.0
+
+# Encryption for secure token storage
+cryptography>=38.0.0

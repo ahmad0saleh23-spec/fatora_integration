@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_jofotara_audit_log_user,jofotara.audit.log user,model_jofotara_audit_log,group_jofotara_user,1,0,0,0
+access_jofotara_audit_log_admin,jofotara.audit.log admin,model_jofotara_audit_log,group_jofotara_admin,1,1,1,1
+access_jofotara_batch_submit_user,jofotara.batch.submit user,model_jofotara_batch_submit,group_jofotara_user,1,1,1,1
+access_jofotara_batch_submit_admin,jofotara.batch.submit admin,model_jofotara_batch_submit,group_jofotara_admin,1,1,1,1
+access_jofotara_environment_switch_admin,jofotara.environment.switch admin,model_jofotara_environment_switch,group_jofotara_admin,1,1,1,1

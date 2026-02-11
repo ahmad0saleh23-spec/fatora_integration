@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Jordan - JoFotara E-Invoicing</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #714B67;
+            border-bottom: 3px solid #714B67;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #875A7B;
+            margin-top: 30px;
+        }
+        .feature-list {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .feature-list ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .feature-list li:before {
+            content: "✓ ";
+            color: #00A09D;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #0c5460;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>🇯🇴 Jordan - JoFotara E-Invoicing Integration</h1>
+    
+    <p>
+        This module integrates Odoo ERP with Jordan's mandatory <strong>JoFotara</strong> e-invoicing system 
+        operated by the Income and Sales Tax Department (ISTD). Ensure compliance with Jordan's 
+        e-invoicing mandate effective <strong>April 1, 2025</strong>.
+    </p>
+
+    <div class="warning">
+        <strong>⚠️ Compliance Notice:</strong> Starting April 1, 2025, all businesses in Jordan must 
+        submit invoices electronically to ISTD through the JoFotara platform. This module automates 
+        that process within your Odoo system.
+    </div>
+
+    <h2>Key Features</h2>
+    <div class="feature-list">
+        <ul>
+            <li>Automatic invoice submission to JoFotara upon validation</li>
+            <li>QR code reception and storage from ISTD for invoice verification</li>
+            <li>Support for B2B, B2C, and B2G transaction types</li>
+            <li>Comprehensive audit logging for 7-year compliance retention</li>
+            <li>Intelligent retry mechanism for failed submissions</li>
+            <li>Test and Production environment support</li>
+            <li>Batch invoice submission (up to 100 invoices)</li>
+            <li>Pre-submission invoice validation</li>
+            <li>QR code printing on invoice documents</li>
+            <li>Multi-company support</li>
+        </ul>
+    </div>
+
+    <h2>Requirements</h2>
+    <ul>
+        <li>Valid JoFotara API credentials (Bearer Token) from ISTD</li>
+        <li>Company Tax ID registered with ISTD</li>
+        <li>Internet connectivity for API communication</li>
+        <li>Python packages: <code>requests</code>, <code>qrcode</code>, <code>cryptography</code></li>
+    </ul>
+
+    <h2>Configuration</h2>
+    <p>After installation, configure the module:</p>
+    <ol>
+        <li>Go to <strong>Settings → JoFotara Government Integration</strong></li>
+        <li>Enter your <strong>API Bearer Token</strong> (provided by ISTD)</li>
+        <li>Enter your <strong>Company Tax ID</strong></li>
+        <li>Select <strong>Environment</strong> (Test or Production)</li>
+        <li>Click <strong>Test Connection</strong> to verify credentials</li>
+        <li>Enable the integration</li>
+    </ol>
+
+    <div class="info">
+        <strong>💡 Tip:</strong> Start with the Test environment to verify your integration works 
+        correctly before switching to Production. The module will display a warning banner when 
+        operating in Test mode.
+    </div>
+
+    <h2>How It Works</h2>
+    <ol>
+        <li>Create and validate an invoice in Odoo as usual</li>
+        <li>The module automatically submits the invoice to JoFotara</li>
+        <li>ISTD validates the invoice and returns a QR code</li>
+        <li>The QR code is stored with the invoice and printed on documents</li>
+        <li>All API communications are logged for audit purposes</li>
+    </ol>
+
+    <h2>Invoice Status Tracking</h2>
+    <p>Each invoice displays its JoFotara submission status:</p>
+    <ul>
+        <li><strong>Not Submitted:</strong> Invoice not yet sent to JoFotara</li>
+        <li><strong>Submitting:</strong> Submission in progress</li>
+        <li><strong>Submitted:</strong> Successfully sent, awaiting validation</li>
+        <li><strong>Validated:</strong> Approved by ISTD with QR code</li>
+        <li><strong>Failed:</strong> Submission failed (with retry option)</li>
+        <li><strong>Disabled:</strong> Integration is disabled</li>
+    </ul>
+
+    <h2>Batch Processing</h2>
+    <p>
+        Submit multiple invoices at once from the invoice list view. Select up to 100 invoices 
+        and use the <strong>Submit to JoFotara</strong> action. The module processes them 
+        sequentially and provides a summary of results.
+    </p>
+
+    <h2>Error Handling</h2>
+    <p>
+        The module intelligently handles various error scenarios:
+    </p>
+    <ul>
+        <li><strong>Network errors:</strong> Automatic retry with exponential backoff (up to 3 attempts)</li>
+        <li><strong>Authentication errors:</strong> Immediate notification to administrator</li>
+        <li><strong>Validation errors:</strong> Clear error messages indicating what needs correction</li>
+        <li><strong>Manual retry:</strong> Failed submissions can be retried from the invoice form</li>
+    </ul>
+
+    <h2>Audit & Compliance</h2>
+    <p>
+        All API communications are logged with complete request/response details. Logs are 
+        retained for 7 years to meet Jordan tax compliance requirements. Access audit logs 
+        from <strong>Accounting → Configuration → JoFotara Audit Logs</strong>.
+    </p>
+
+    <h2>Security</h2>
+    <ul>
+        <li>API Bearer Tokens are encrypted before storage</li>
+        <li>Tokens are masked in audit logs</li>
+        <li>HTTPS-only communication with ISTD</li>
+        <li>Role-based access control (User and Administrator groups)</li>
+        <li>Validated invoices are write-protected to prevent tampering</li>
+    </ul>
+
+    <h2>Support</h2>
+    <p>
+        For technical support or questions about JoFotara integration, please contact your 
+        Odoo implementation partner or ISTD for API-related inquiries.
+    </p>
+
+    <div class="info">
+        <strong>📚 Documentation:</strong> Complete technical documentation is available in the 
+        module's <code>doc/</code> directory, including setup guides, troubleshooting, and API details.
+    </div>
+
+    <hr style="margin: 40px 0;">
+    <p style="text-align: center; color: #666;">
+        <small>
+            © 2025 Odoo S.A. | Licensed under LGPL-3<br>
+            JoFotara is a trademark of the Income and Sales Tax Department of Jordan
+        </small>
+    </p>
+</body>
+</html>

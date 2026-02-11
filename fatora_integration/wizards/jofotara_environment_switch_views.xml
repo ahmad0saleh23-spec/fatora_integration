@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- JoFatora Environment Switch Wizard Form View -->
+        <record id="jofotara_environment_switch_view_form" model="ir.ui.view">
+            <field name="name">jofotara.environment.switch.view.form</field>
+            <field name="model">jofotara.environment.switch</field>
+            <field name="arch" type="xml">
+                <form string="Confirm Environment Switch">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="current_environment" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="target_environment" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Warning">
+                                <field name="warning_message" nolabel="1" widget="html"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                    <footer>
+                        <button name="action_confirm_switch" 
+                                string="Confirm Switch" 
+                                type="object" 
+                                class="btn-primary"
+                                icon="fa-check"/>
+                        <button name="action_cancel" 
+                                string="Cancel" 
+                                type="object" 
+                                class="btn-secondary"
+                                icon="fa-times"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Action to open the wizard -->
+        <record id="action_jofotara_environment_switch" model="ir.actions.act_window">
+            <field name="name">Confirm Environment Switch</field>
+            <field name="res_model">jofotara.environment.switch</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="base.model_res_config_settings"/>
+        </record>
+        
+    </data>
+</odoo>

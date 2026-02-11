@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Invoice Report Template with QR Code -->
+        <!-- Validates Requirements: 5.1, 5.2, 5.3, 5.4, 5.5 -->
+        
+        <!-- Inherit the standard Odoo invoice report template -->
+        <template id="report_invoice_document_inherit_jofotara" inherit_id="account.report_invoice_document">
+            
+            <!-- Add QR code section in the invoice footer -->
+            <xpath expr="//div[@id='informations']" position="after">
+                <div class="row mt-4" style="page-break-inside: avoid;">
+                    <div class="col-12">
+                        <t t-if="o.jofotara_qr_code">
+                            <!-- Display QR code if available -->
+                            <div class="text-center" style="border: 1px solid #dee2e6; padding: 15px; background-color: #f8f9fa;">
+                                <h5 style="margin-bottom: 10px; color: #28a745;">
+                                    <strong>ISTD Validated Invoice</strong>
+                                </h5>
+                                
+                                <!-- QR Code Image - minimum 2cm x 2cm (approximately 75px at 96 DPI) -->
+                                <div style="margin: 10px auto; display: inline-block;">
+                                    <img t-att-src="image_data_uri(o.jofotara_qr_code)" 
+                                         alt="ISTD QR Code"
+                                         style="width: 75px; height: 75px; min-width: 75px; min-height: 75px; border: 1px solid #ccc;"/>
+                                </div>
+                                
+                                <!-- ISTD Reference Number -->
+                                <div style="margin-top: 10px; font-size: 12px; color: #6c757d;">
+                                    <t t-if="o.jofotara_istd_reference">
+                                        <strong>ISTD Reference:</strong> <span t-field="o.jofotara_istd_reference"/>
+                                    </t>
+                                </div>
+                                
+                                <!-- Validation Date -->
+                                <div style="margin-top: 5px; font-size: 11px; color: #6c757d;">
+                                    <t t-if="o.jofotara_validation_date">
+                                        <strong>Validated on:</strong> <span t-field="o.jofotara_validation_date" t-options='{"widget": "datetime"}'/>
+                                    </t>
+                                </div>
+                                
+                                <!-- QR Code Text (for verification) -->
+                                <div style="margin-top: 10px; font-size: 10px; color: #6c757d; word-break: break-all;">
+                                    <t t-if="o.jofotara_qr_text">
+                                        <details>
+                                            <summary style="cursor: pointer;">QR Code Data</summary>
+                                            <code style="display: block; margin-top: 5px; padding: 5px; background-color: #fff; border: 1px solid #dee2e6;">
+                                                <t t-esc="o.jofotara_qr_text"/>
+                                            </code>
+                                        </details>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                        
+                        <t t-else="">
+                            <!-- Display warning if QR code is not available -->
+                            <div class="text-center" style="border: 2px solid #ffc107; padding: 15px; background-color: #fff3cd;">
+                                <h5 style="margin-bottom: 10px; color: #856404;">
+                                    <i class="fa fa-exclamation-triangle" style="margin-right: 5px;"></i>
+                                    <strong>Not yet validated by ISTD</strong>
+                                </h5>
+                                <p style="margin: 0; font-size: 12px; color: #856404;">
+                                    This invoice has not been submitted to or validated by the Income and Sales Tax Department (ISTD).
+                                    <br/>
+                                    <t t-if="o.jofotara_status == 'failed'">
+                                        <strong>Status:</strong> Submission Failed
+                                        <t t-if="o.jofotara_error_message">
+                                            <br/>
+                                            <span style="font-size: 11px;"><t t-esc="o.jofotara_error_message[:100]"/>...</span>
+                                        </t>
+                                    </t>
+                                    <t t-elif="o.jofotara_status == 'submitting'">
+                                        <strong>Status:</strong> Submission in Progress
+                                    </t>
+                                    <t t-elif="o.jofotara_status == 'submitted'">
+                                        <strong>Status:</strong> Awaiting ISTD Validation
+                                    </t>
+                                    <t t-elif="o.jofotara_status == 'disabled'">
+                                        <strong>Status:</strong> JoFotara Integration Disabled
+                                    </t>
+                                    <t t-else="">
+                                        <strong>Status:</strong> Not Submitted
+                                    </t>
+                                </p>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </xpath>
+            
+        </template>
+        
+        <!-- Optional: Add QR code to invoice header (alternative placement) -->
+        <!-- Uncomment this section if you prefer QR code in the header instead of footer -->
+        <!--
+        <template id="report_invoice_document_header_qr" inherit_id="account.report_invoice_document">
+            <xpath expr="//div[hasclass('page')]/h2" position="after">
+                <div class="row" t-if="o.jofotara_qr_code">
+                    <div class="col-12 text-right">
+                        <img t-att-src="image_data_uri(o.jofotara_qr_code)" 
+                             alt="ISTD QR Code"
+                             style="width: 75px; height: 75px; border: 1px solid #ccc;"/>
+                        <br/>
+                        <small style="font-size: 10px; color: #28a745;">
+                            <strong>ISTD Validated</strong>
+                        </small>
+                    </div>
+                </div>
+            </xpath>
+        </template>
+        -->
+        
+    </data>
+</odoo>

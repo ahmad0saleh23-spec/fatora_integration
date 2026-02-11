@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- JoFatora Configuration Settings View - Minimal (Official ISTD Requirements Only) -->
+        <record id="res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.jofotara</field>
+            <field name="model">res.config.settings</field>
+            <field name="priority" eval="90"/>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                
+                <!-- Add JoFatora section to General Settings -->
+                <xpath expr="//form" position="inside">
+                    
+                    <div class="app_settings_block" data-string="JoFatora E-Invoicing" string="JoFatora E-Invoicing" data-key="jofotara_integration">
+                        <h2>JoFatora E-Invoicing Integration</h2>
+                        
+                        <div class="row mt16 o_settings_container">
+                            
+                            <!-- Master Enable/Disable Toggle -->
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="jofotara_enabled"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="jofotara_enabled"/>
+                                    <div class="text-muted">
+                                        Enable automatic submission of invoices to Jordan's JoFatora e-invoicing system
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Configuration Fields (visible when enabled) -->
+                            <div class="col-12" invisible="not jofotara_enabled">
+                                
+                                <!-- Separator: Authentication (Official ISTD Requirements) -->
+                                <div class="col-12">
+                                    <h3>Authentication Configuration</h3>
+                                    <div class="alert alert-info" role="alert">
+                                        <strong>ISTD Authentication:</strong> Use Client ID (رقم المستخدم) and Secret Key (المفتاح السري) 
+                                        obtained from the Device Linking (ربط الاجهزة) screen in your JoFotara portal account.
+                                    </div>
+                                </div>
+                                
+                                <!-- Client ID (Required by ISTD) -->
+                                <div class="col-12 col-lg-6 o_setting_box">
+                                    <div class="o_setting_left_pane">
+                                    </div>
+                                    <div class="o_setting_right_pane">
+                                        <label for="jofotara_client_id" string="Client ID (رقم المستخدم)"/>
+                                        <div class="text-muted">
+                                            Client ID (User Number) from Device Linking screen (required)
+                                        </div>
+                                        <field name="jofotara_client_id" placeholder="your-client-id" required="True"/>
+                                    </div>
+                                </div>
+                                
+                                <!-- Secret Key (Required by ISTD) -->
+                                <div class="col-12 col-lg-6 o_setting_box">
+                                    <div class="o_setting_left_pane">
+                                    </div>
+                                    <div class="o_setting_right_pane">
+                                        <label for="jofotara_client_secret" string="Secret Key (المفتاح السري)"/>
+                                        <div class="text-muted">
+                                            Secret Key from Device Linking screen (required, stored encrypted)
+                                        </div>
+                                        <field name="jofotara_client_secret" password="True" placeholder="your-secret-key" required="True"/>
+                                    </div>
+                                </div>
+                                
+                                <!-- API Endpoint -->
+                                <div class="col-12 col-lg-6 o_setting_box">
+                                    <div class="o_setting_left_pane">
+                                    </div>
+                                    <div class="o_setting_right_pane">
+                                        <label for="jofotara_api_endpoint" string="API Endpoint"/>
+                                        <div class="text-muted">
+                                            Official ISTD API endpoint (https://backend.jofotara.gov.jo/core/invoices/)
+                                        </div>
+                                        <field name="jofotara_api_endpoint" placeholder="https://backend.jofotara.gov.jo/core/invoices"/>
+                                    </div>
+                                </div>
+                                
+                                <!-- Company Tax ID (Required for invoice generation) -->
+                                <div class="col-12 col-lg-6 o_setting_box">
+                                    <div class="o_setting_left_pane">
+                                    </div>
+                                    <div class="o_setting_right_pane">
+                                        <label for="jofotara_company_tax_id" string="Company Tax ID"/>
+                                        <div class="text-muted">
+                                            Company's tax identification number (required for invoice generation)
+                                        </div>
+                                        <field name="jofotara_company_tax_id" placeholder="1234567890" required="True"/>
+                                    </div>
+                                </div>
+                                
+                                <!-- Separator: Connection Test -->
+                                <div class="col-12">
+                                    <h3>Connection Test</h3>
+                                </div>
+                                
+                                <!-- Connection Status -->
+                                <div class="col-12 col-lg-6 o_setting_box">
+                                    <div class="o_setting_left_pane">
+                                    </div>
+                                    <div class="o_setting_right_pane">
+                                        <label for="jofotara_connection_status" string="Connection Status"/>
+                                        <div class="text-muted">
+                                            Current connection status to JoFatora API
+                                        </div>
+                                        <field name="jofotara_connection_status" readonly="1" class="text-info font-weight-bold"/>
+                                    </div>
+                                </div>
+                                
+                                <!-- Test Connection Button -->
+                                <div class="col-12 col-lg-6 o_setting_box">
+                                    <div class="o_setting_left_pane">
+                                    </div>
+                                    <div class="o_setting_right_pane">
+                                        <span class="o_form_label">Test Connection</span>
+                                        <div class="text-muted">
+                                            Test the connection to JoFatora API with your current configuration
+                                        </div>
+                                        <button name="test_jofotara_connection" 
+                                                type="object" 
+                                                string="Test Connection" 
+                                                class="btn-primary"
+                                                icon="fa-plug"/>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                </xpath>
+                
+            </field>
+        </record>
+        
+    </data>
+</odoo>

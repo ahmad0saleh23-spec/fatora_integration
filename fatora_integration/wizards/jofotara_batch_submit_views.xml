@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Batch Submission Wizard Form View -->
+        <record id="view_jofotara_batch_submit_form" model="ir.ui.view">
+            <field name="name">jofotara.batch.submit.form</field>
+            <field name="model">jofotara.batch.submit</field>
+            <field name="arch" type="xml">
+                <form string="JoFotara Batch Submission">
+                    <header>
+                        <button name="submit_batch" 
+                                string="Start Submission" 
+                                type="object" 
+                                class="oe_highlight"
+                                invisible="state != 'draft'"/>
+                        <button name="action_close" 
+                                string="Close" 
+                                type="object" 
+                                class="btn-secondary"
+                                invisible="state != 'done'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                    </header>
+                    
+                    <sheet>
+                        <!-- Draft State: Invoice Selection -->
+                        <div invisible="state != 'draft'">
+                            <group>
+                                <group>
+                                    <field name="invoice_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                    <field name="total_count"/>
+                                </group>
+                            </group>
+                            
+                            <div class="alert alert-info" role="alert">
+                                <p><strong>Batch Submission Information:</strong></p>
+                                <ul>
+                                    <li>Selected invoices will be submitted to JoFotara sequentially</li>
+                                    <li>Maximum batch size: 100 invoices</li>
+                                    <li>Individual failures will not stop the batch process</li>
+                                    <li>You will see a detailed summary after completion</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- In Progress State: Progress Tracking -->
+                        <div invisible="state != 'in_progress'">
+                            <div class="alert alert-warning" role="alert">
+                                <strong>Batch submission in progress...</strong>
+                                <p>Please do not close this window until the process is complete.</p>
+                            </div>
+                            
+                            <group>
+                                <group string="Progress">
+                                    <field name="progress_percentage" widget="progressbar"/>
+                                    <field name="processed_count"/>
+                                    <field name="total_count"/>
+                                </group>
+                                
+                                <group string="Current Status">
+                                    <field name="current_invoice_id" readonly="1"/>
+                                    <field name="success_count"/>
+                                    <field name="failed_count"/>
+                                    <field name="skipped_count"/>
+                                </group>
+                            </group>
+                        </div>
+                        
+                        <!-- Done State: Summary View -->
+                        <div invisible="state != 'done'">
+                            <div class="alert alert-success" role="alert" invisible="failed_count > 0">
+                                <strong>Batch submission completed successfully!</strong>
+                                <p>All invoices were processed without errors.</p>
+                            </div>
+                            
+                            <div class="alert alert-warning" role="alert" invisible="failed_count == 0">
+                                <strong>Batch submission completed with errors</strong>
+                                <p>Some invoices failed to submit. Please review the error log below.</p>
+                            </div>
+                            
+                            <notebook>
+                                <page string="Summary" name="summary">
+                                    <group>
+                                        <group string="Results">
+                                            <field name="total_count" readonly="1"/>
+                                            <field name="success_count" readonly="1"/>
+                                            <field name="failed_count" readonly="1"/>
+                                            <field name="skipped_count" readonly="1"/>
+                                            <field name="progress_percentage" widget="progressbar" readonly="1"/>
+                                        </group>
+                                    </group>
+                                    
+                                    <separator string="Detailed Summary"/>
+                                    <field name="summary_message" readonly="1" nolabel="1" 
+                                           widget="text" class="oe_read_only"/>
+                                </page>
+                                
+                                <page string="Error Log" name="error_log" invisible="failed_count == 0">
+                                    <field name="error_log" readonly="1" nolabel="1" 
+                                           widget="text" class="oe_read_only"/>
+                                </page>
+                            </notebook>
+                        </div>
+                    </sheet>
+                    
+                    <footer>
+                        <button string="Cancel" special="cancel" invisible="state != 'draft'"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Batch Submission Wizard Action -->
+        <record id="action_jofotara_batch_submit" model="ir.actions.act_window">
+            <field name="name">Submit to JoFotara</field>
+            <field name="res_model">jofotara.batch.submit</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="account.model_account_move"/>
+            <field name="binding_view_types">list</field>
+        </record>
+        
+    </data>
+</odoo>
